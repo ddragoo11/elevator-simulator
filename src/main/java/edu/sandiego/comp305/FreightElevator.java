@@ -1,6 +1,6 @@
-package edu.sandiego.comp305.elevator;
+package edu.sandiego.comp305;
 
-public class PentHouseElevator extends Elevator {
+public class FreightElevator extends Elevator {
 
     boolean canTakeCall(Call call) {
 

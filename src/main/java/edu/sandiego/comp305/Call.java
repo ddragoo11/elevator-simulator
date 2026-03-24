@@ -1,4 +1,4 @@
-package edu.sandiego.comp305.elevator;
+package edu.sandiego.comp305;
 
 public class Call {
 
@@ -6,6 +6,7 @@ public class Call {
     private int endFloor;
 
     public Call(int startFloor, int endFloor) {
+        this.startFloor = startFloor;
 
     }
 

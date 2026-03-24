@@ -1,4 +1,4 @@
-package edu.sandiego.comp305.elevator;
+package edu.sandiego.comp305;
 
 public class StandardElevator extends Elevator {
 

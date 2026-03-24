@@ -1,8 +1,8 @@
-package edu.sandiego.comp305.elevator;
+package edu.sandiego.comp305;
 
 import java.util.ArrayList;
 
-public class ComplexScheduler implements Scheduler {
+public class SimpleScheduler implements Scheduler {
 
     public void assignCall(ArrayList<Elevator> elevators, Call call) {
 
