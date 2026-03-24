@@ -11,4 +11,11 @@ public class ClassTest {
         Call call = new Call(1,5);
         assertEquals(1, call.getStartFloor());
     }
+
+    @Test
+    public void getEndFloorIsCorrect(){
+
+        Call call = new Call(1,5);
+        assertEquals(5, call.getEndFloor());
+    }
 }

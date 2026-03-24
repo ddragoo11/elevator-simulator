@@ -7,7 +7,7 @@ public class Call {
 
     public Call(int startFloor, int endFloor) {
         this.startFloor = startFloor;
-
+        this.endFloor = endFloor;
     }
 
     public int getStartFloor() {
