@@ -29,4 +29,10 @@ public class BuildingTest {
         building.addElevator(elevator);
         assertEquals(elevator, building.getElevatorList().get(0));
     }
+
+    @Test
+    public void getNumFloorsTest(){
+        Building building = new Building(11);
+        assertEquals(11, building.getNumFloors());
+    }
 }

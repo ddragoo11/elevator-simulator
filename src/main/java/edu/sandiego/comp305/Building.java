@@ -19,4 +19,8 @@ public class Building {
     public ArrayList<Elevator> getElevatorList(){
         return elevatorList;
     }
+
+    public int getNumFloors(){
+        return numFloors;
+    }
 }
