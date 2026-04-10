@@ -19,12 +19,12 @@ public class StandardElevator extends Elevator {
             case "idle":
                 return true;
             case "up": //accept if call's floor is on the way up
-                if (dir.equals(this.direction) && this.currentFloor <= call.startFloor) {
+                if (dir.equals(this.direction) && this.currentFloor <= call.getStartFloor()) {
                     return true;
                 }
                 break;
             case "down": //accept if call's floor is on the way down
-                if (dir.equals(this.direction) && this.currentFloor >= call.startFloor) {
+                if (dir.equals(this.direction) && this.currentFloor >= call.getStartFloor()) {
                     return true;
                 }
                 break;
@@ -34,7 +34,7 @@ public class StandardElevator extends Elevator {
 
     public String checkDirection(Call call) {
         if (this.assignedCalls.isEmpty()) return "idle"; // need this!
-        int diff = call.endFloor - call.startFloor;
+        int diff = call.getEndFloor() - call.getStartFloor();
         String dir = (diff > 0) ? "up" : "down";
         return dir;
     }

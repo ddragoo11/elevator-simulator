@@ -5,6 +5,7 @@ import org.mockito.Mock;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 public class StandardElevatorTest {
     //see comp305-hw07-testing
@@ -28,19 +29,19 @@ public class StandardElevatorTest {
     @Test
     public void testCanTakeCallTrue() {
         se.direction = "up";
-        mockCall.startFloor = 2;
-        mockCall.endFloor = 5;
+//        mockCall.getStartFloor() = 2;
+//        mockCall.getEndFloor() = 5;
+        when(mockCall.getStartFloor()).thenReturn(2);
+        when(mockCall.getEndFloor()).thenReturn(5);
         se.assignedCalls.push(mockCall);
-//        when(mockCall.getStartFloor()).thenReturn(2);
-//        when(mockCall.getEndFloor()).thenReturn(5);
 
         assertTrue(se.canTakeCall(mockCall));
     }
     @Test
     public void testCanTakeCallFalse() {
         se.direction = "down";
-        mockCall.startFloor = 2;
-        mockCall.endFloor = 5;
+        when(mockCall.getStartFloor()).thenReturn(2);
+        when(mockCall.getEndFloor()).thenReturn(5);
         se.assignedCalls.push(mockCall);
         assertFalse(se.canTakeCall(mockCall));
     }
