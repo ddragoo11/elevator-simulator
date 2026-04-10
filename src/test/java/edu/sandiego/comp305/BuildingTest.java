@@ -2,6 +2,8 @@ package edu.sandiego.comp305;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
 
 public class BuildingTest {
 
@@ -10,5 +12,13 @@ public class BuildingTest {
 
         Building building = new Building(11);
         assertEquals(11, building.numFloors);
+    }
+
+    @Test
+    public void addElevatorTest(){
+        Building building = new Building(11);
+        Elevator elevator = mock(Elevator.class);
+        building.addElevator(elevator);
+        assertEquals(1, building.elevatorList.size());
     }
 }

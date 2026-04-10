@@ -9,5 +9,10 @@ public class Building {
 
     public Building(int numFloors){
         this.numFloors = numFloors;
+        this.elevatorList = new ArrayList<Elevator>();
+    }
+
+    public void addElevator(Elevator elevator){
+        elevatorList.add(elevator);
     }
 }
