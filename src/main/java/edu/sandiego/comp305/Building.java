@@ -15,4 +15,8 @@ public class Building {
     public void addElevator(Elevator elevator){
         elevatorList.add(elevator);
     }
+
+    public ArrayList<Elevator> getElevatorList(){
+        return elevatorList;
+    }
 }

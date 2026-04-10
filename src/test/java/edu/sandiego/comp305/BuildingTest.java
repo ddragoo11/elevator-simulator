@@ -21,4 +21,12 @@ public class BuildingTest {
         building.addElevator(elevator);
         assertEquals(1, building.elevatorList.size());
     }
+
+    @Test
+    public void getElevatorListTest(){
+        Building building = new Building(11);
+        Elevator elevator = mock(Elevator.class);
+        building.addElevator(elevator);
+        assertEquals(elevator, building.getElevatorList().get(0));
+    }
 }
