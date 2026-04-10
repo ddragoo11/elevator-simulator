@@ -6,4 +6,8 @@ public class Building {
 
     int numFloors;
     ArrayList<Elevator> elevatorList;
+
+    public Building(int numFloors){
+        this.numFloors = numFloors;
+    }
 }
