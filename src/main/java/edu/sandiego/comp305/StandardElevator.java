@@ -12,7 +12,7 @@ public class StandardElevator extends Elevator {
         this.isEmpty = false;
         this.assignedCalls = new Stack<Call>();
     }
-    boolean canTakeCall(Call call) {
+    public boolean canTakeCall(Call call) {
         String dir = checkDirection(call);
 //        if (this.direction != dir) return false; //false if call is in opposite direction
         switch(dir) {
@@ -33,12 +33,25 @@ public class StandardElevator extends Elevator {
     }
 
     public String checkDirection(Call call) {
-        if (this.assignedCalls.isEmpty()) return "idle"; // need this!
+        if (this.assignedCalls.isEmpty()) return "idle";
         int diff = call.getEndFloor() - call.getStartFloor();
         String dir = (diff > 0) ? "up" : "down";
         return dir;
     }
-    void move() {
 
+    //should this be in elevator?
+    public void move() {
+        //move to ground floor if empty & no calls
+        //or do call's move?
+    }
+
+    //should this be in elevator?
+    public void takeCall(Call call) {
+
+    }
+    //should this be in elevator
+    @Override
+    public int getCurrentFloor() {
+        return currentFloor;
     }
 }
