@@ -18,4 +18,16 @@ public class SimpleSchedulerTest {
         scheduler.assignCall(elevators, call);
         verify(elevator).takeCall(call);
     }
+
+    @Test
+    public void noElevatorsAvailable() {
+        SimpleScheduler scheduler = new SimpleScheduler();
+        ArrayList<Elevator> elevators = new ArrayList<>();
+        Elevator elevator = mock(Elevator.class);
+        Call call = new Call(1,11);
+        when(elevator.canTakeCall(call)).thenReturn(false);
+        elevators.add(elevator);
+        scheduler.assignCall(elevators, call);
+        verify(elevator, never()).takeCall(call);
+    }
 }
