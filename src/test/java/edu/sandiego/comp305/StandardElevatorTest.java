@@ -91,9 +91,46 @@ public class StandardElevatorTest {
     }
 
     //Tests for takeCall
-
+    @Test
+    public void TestTakeCallIdle() {
+        when(se.getCurrentFloor()).thenReturn(2);
+    }
 
     //Tests for move
+    @Test
+    public void TestMoveIdle() {
+        se.direction = "idle";
+        se.currentFloor = 1;
+//        when(mockCall.getStartFloor()).thenReturn(2);
+//        when(mockCall.getEndFloor()).thenReturn(5);
+        se.move();
+        assertEquals(1,se.getCurrentFloor());
+
+    }
+    @Test
+    public void TestMoveUp() {
+        se.direction = "up";
+        se.currentFloor = 1;
+        se.move();
+        assertEquals(2,se.getCurrentFloor());
+
+    }
+    @Test
+    public void TestMoveDown() {
+        se.direction = "down";
+        se.currentFloor = 2;
+        se.move();
+        assertEquals(1,se.getCurrentFloor());
+
+    }
+//    @Test
+//    public void TestMoveZero() {
+//        se.direction = "down";
+//        se.currentFloor = 1;
+//        se.move();
+//        assertEquals(1,se.getCurrentFloor());
+//
+//    }
 
     //Tests for getCurrentFloor
 }
