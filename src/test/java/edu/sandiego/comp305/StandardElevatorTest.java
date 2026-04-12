@@ -2,8 +2,7 @@ package edu.sandiego.comp305;
 import org.junit.jupiter.api.*;
 import org.mockito.Mock;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -26,23 +25,75 @@ public class StandardElevatorTest {
     Call mockCall = mock(Call.class);
     StandardElevator se = new StandardElevator();
 
+    //Tests for canTakeCall
     @Test
-    public void testCanTakeCallTrue() {
+    public void testCanTakeCallIdleTrue() {
+        //this should never be false because it can
+        when(mockCall.getStartFloor()).thenReturn(5);
+        when(mockCall.getEndFloor()).thenReturn(3);
+        assertTrue(se.canTakeCall(mockCall));
+    }
+
+    @Test
+    public void testCanTakeCallUpTrue() {
         se.direction = "up";
-//        mockCall.getStartFloor() = 2;
-//        mockCall.getEndFloor() = 5;
         when(mockCall.getStartFloor()).thenReturn(2);
         when(mockCall.getEndFloor()).thenReturn(5);
         se.assignedCalls.push(mockCall);
 
         assertTrue(se.canTakeCall(mockCall));
     }
+
     @Test
-    public void testCanTakeCallFalse() {
+    public void testCanTakeCallUpFalse() {
+        se.direction = "up";
+        se.currentFloor = 3;
+        when(mockCall.getStartFloor()).thenReturn(2);
+        when(mockCall.getEndFloor()).thenReturn(5);
+        se.assignedCalls.push(mockCall);
+        assertFalse(se.canTakeCall(mockCall));
+    }
+
+    @Test
+    public void testCanTakeCallDownTrue() {
+        se.direction = "down";
+        se.currentFloor = 7;
+        when(mockCall.getStartFloor()).thenReturn(5);
+        when(mockCall.getEndFloor()).thenReturn(2);
+        se.assignedCalls.push(mockCall);
+        assertFalse(se.canTakeCall(mockCall));
+    }
+
+    @Test
+    public void testCanTakeCallDownFalse() {
         se.direction = "down";
         when(mockCall.getStartFloor()).thenReturn(2);
         when(mockCall.getEndFloor()).thenReturn(5);
         se.assignedCalls.push(mockCall);
         assertFalse(se.canTakeCall(mockCall));
     }
+
+    //Tests for getDirection
+    @Test
+    public void TestDirectionDown() {
+        when(mockCall.getStartFloor()).thenReturn(5);
+        when(mockCall.getEndFloor()).thenReturn(2);
+        se.assignedCalls.push(mockCall);
+        assertEquals("down",se.checkDirection(mockCall));
+    }
+
+    @Test
+    public void TestDirectionUp() {
+        when(mockCall.getStartFloor()).thenReturn(2);
+        when(mockCall.getEndFloor()).thenReturn(5);
+        se.assignedCalls.push(mockCall);
+        assertEquals("up", se.checkDirection(mockCall));
+    }
+
+    //Tests for takeCall
+
+
+    //Tests for move
+
+    //Tests for getCurrentFloor
 }
