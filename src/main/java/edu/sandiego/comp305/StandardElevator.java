@@ -105,7 +105,6 @@ public class StandardElevator extends Elevator {
                 return; // sit idle this round
             }
         }
-        return;
     }
 
     public void takeCall(Call call) {
