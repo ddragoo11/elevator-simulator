@@ -18,7 +18,24 @@ public class ExpressElevator extends Elevator {
 
     @Override
     public boolean canTakeCall(Call call) {
-        return false;
+        //only services top half of building and ground floor
+        boolean validStart = call.getStartFloor() == 1 || call.getStartFloor() >= midFloor;
+        boolean validEnd = call.getEndFloor() == 1 || call.getEndFloor() >= midFloor;
+        if (!validStart || !validEnd) return false;
+
+        //accept valid call if empty
+        if (this.occupancy == 0 && this.assignedCalls.isEmpty()) return true;
+
+        //take other calls if also on same direction (and valid floors)
+        String dir = checkDirection(call);
+        return this.direction.equals(dir);
+    }
+
+    public String checkDirection(Call call) {
+        if (this.assignedCalls.isEmpty()) return "idle";
+        int diff = call.getEndFloor() - call.getStartFloor();
+        String dir = (diff > 0) ? "up" : "down";
+        return dir;
     }
 
     @Override

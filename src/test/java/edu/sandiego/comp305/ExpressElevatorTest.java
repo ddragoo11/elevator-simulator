@@ -14,8 +14,8 @@ class ExpressElevatorTest {
     private static final int MID_FLOOR = 11; // 20/2 + 1
 
     @Mock
-    private Call mockCall;
-    private Call mockCall2;
+    Call mockCall = mock(Call.class);
+    Call mockCall2 = mock(Call.class);
     ExpressElevator ee = new ExpressElevator(TOP_FLOOR);
 
 
