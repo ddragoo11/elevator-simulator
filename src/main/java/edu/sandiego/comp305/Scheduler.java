@@ -4,5 +4,7 @@ import java.util.ArrayList;
 
 public interface Scheduler {
 
-    void assignCall(ArrayList<Elevator> elevators, Call call);
+    void assignCall(ArrayList<Elevator> elevators);
+    void loadCalls(ArrayList<Call> calls);
+    ArrayList<Call> getUnassignedCalls();
 }
