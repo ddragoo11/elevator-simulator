@@ -18,4 +18,18 @@ public class CallTest {
         Call call = new Call(1,5);
         assertEquals(5, call.getEndFloor());
     }
+
+    @Test
+    public void getDirectionIsUp(){
+
+        Call call = new Call(1,5);
+        assertEquals("up", call.getDirection());
+    }
+
+    @Test
+    public void getDirectionIsDown(){
+
+        Call call = new Call(5,1);
+        assertEquals("down", call.getDirection());
+    }
 }
