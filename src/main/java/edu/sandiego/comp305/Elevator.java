@@ -9,7 +9,7 @@ public abstract class Elevator {
     public int targetFloor;
     public String direction;
     public int occupancy;
-    public Stack<Call> assignedCalls;
+    public ArrayList<Call> assignedCalls;
     public boolean isEmpty;
 
     public Elevator() {
@@ -18,7 +18,7 @@ public abstract class Elevator {
         this.direction = "idle";
         this.occupancy = 0;
         this.isEmpty = false;
-        this.assignedCalls = new Stack<Call>();
+        this.assignedCalls = new ArrayList<Call>();
     }
     abstract boolean canTakeCall(Call call);
 
