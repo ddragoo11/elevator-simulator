@@ -5,6 +5,7 @@ import java.util.ArrayList;
 public class ComplexScheduler implements Scheduler {
     private ArrayList<Call> unassignedCalls = new ArrayList<>();
     public void assignCall(ArrayList<Elevator> elevators) {
+        if (unassignedCalls.isEmpty()) return;
         Call call = unassignedCalls.get(0);
         int shortestDistance = Integer.MAX_VALUE;
         Elevator closestElevator = null;
