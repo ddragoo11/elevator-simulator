@@ -25,6 +25,7 @@ public class ComplexScheduler implements Scheduler {
         }
         if (closestElevator != null) {
             closestElevator.takeCall(call);
+            unassignedCalls.remove(0);
         }
     }
     public void loadCalls(ArrayList<Call> calls) {
