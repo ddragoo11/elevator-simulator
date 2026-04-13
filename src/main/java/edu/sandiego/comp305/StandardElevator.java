@@ -57,24 +57,7 @@ public class StandardElevator extends Elevator {
         this.targetFloor = findNextTargetFloor();
 
         if (this.currentFloor == this.targetFloor) {
-            // check for drop off first
-            Iterator<Call> iterator = this.assignedCalls.iterator();
-            while (iterator.hasNext()) {
-                Call call = iterator.next();
-                if (call.getEndFloor() == this.currentFloor) {
-                    iterator.remove();
-                    this.occupancy--;
-                    return; // sit idle this round
-                }
-            }
-            // check for pickup
-            for (Call call : assignedCalls) {
-                if (call.getStartFloor() == this.currentFloor) {
-                    this.occupancy++;
-                    return; // sit idle this round
-                }
-            }
-            return;
+            handleStop();
         }
 
         // otherwise move one floor toward target
@@ -102,6 +85,27 @@ public class StandardElevator extends Elevator {
         if (this.direction.equals("up")) return Collections.min(targets);
         else if (this.direction.equals("down")) return Collections.max(targets);
         return 1; // return 1 when idle
+    }
+
+    public void handleStop() {
+        //check for dropoffs first
+        Iterator<Call> iterator = this.assignedCalls.iterator();
+        while (iterator.hasNext()) {
+            Call call = iterator.next();
+            if (call.getEndFloor() == this.currentFloor) {
+                iterator.remove();
+                this.occupancy--;
+                return; // sit idle this round
+            }
+        }
+        //check for pickups
+        for (Call call : assignedCalls) {
+            if (call.getStartFloor() == this.currentFloor) {
+                this.occupancy++;
+                return; // sit idle this round
+            }
+        }
+        return;
     }
 
     public void takeCall(Call call) {
