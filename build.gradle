@@ -30,5 +30,5 @@ jacocoTestReport {
 }
 
 application {
-    mainClassName = 'edu.sandiego.comp305.YOUR_MAIN_CLASS_NAME_HERE'
+    mainClassName = 'edu.sandiego.comp305.Simulator'
 }
