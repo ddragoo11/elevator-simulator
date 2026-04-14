@@ -3,8 +3,10 @@ package edu.sandiego.comp305;
 import java.util.ArrayList;
 
 public class ComplexScheduler implements Scheduler {
-
-    public void assignCall(ArrayList<Elevator> elevators, Call call) {
+    private ArrayList<Call> unassignedCalls = new ArrayList<>();
+    public void assignCall(ArrayList<Elevator> elevators) {
+        if (unassignedCalls.isEmpty()) return;
+        Call call = unassignedCalls.get(0);
         int shortestDistance = Integer.MAX_VALUE;
         Elevator closestElevator = null;
         for (Elevator elevator : elevators) {
@@ -24,6 +26,14 @@ public class ComplexScheduler implements Scheduler {
         }
         if (closestElevator != null) {
             closestElevator.takeCall(call);
+            unassignedCalls.remove(0);
         }
+    }
+    public void loadCalls(ArrayList<Call> calls) {
+        unassignedCalls.addAll(calls);
+    }
+
+    public ArrayList<Call> getUnassignedCalls() {
+        return unassignedCalls;
     }
 }
